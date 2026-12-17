@@ -48,7 +48,7 @@ jobs:
 
       - name: Build package and documentation tarballs
         env:
-          PACKAGE: capuchin_crypt
+          PACKAGE: greenwood
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
@@ -84,7 +84,7 @@ jobs:
         env:
           HEX_API_URL: https://hex.pm/api
           AUDIENCE: hexpm
-          PACKAGE: capuchin_crypt
+          PACKAGE: greenwood
         run: |
           set -euo pipefail
 
