@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Update the golden examples"
+
+set -euo pipefail
+
+for mod in math_expr s_expressions zipper_examples; do
+  gleam run -m "$mod" >"test/golden/$mod.expected"
+done

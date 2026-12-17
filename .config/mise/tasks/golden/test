@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+#MISE description="Run golden tests"
+#USAGE arg "[runtime]" default="erlang" help="The runtime to use" {
+#USAGE   choices "erlang" "bun" "deno" "node" "javascript" "all"
+#USAGE }
+
+set -euo pipefail
+
+targets=(erlang)
+args=()
+
+case "${usage_runtime:-erlang}" in
+erlang) : ;;
+bun) targets=(bun) ;;
+deno) targets=(deno) ;;
+node) targets=(node) ;;
+javascript) targets=(bun deno node) ;;
+all) targets=(erlang bun deno node) ;;
+esac
+
+for target in "${targets[@]}"; do
+  case "${target}" in
+  erlang)
+    args=(--target erlang)
+    ;;
+  bun)
+    args=(--target javascript --runtime bun)
+    ;;
+  deno)
+    args=(--target javascript --runtime deno)
+    ;;
+  node)
+    args=(--target javascript --runtime node)
+    ;;
+  esac
+
+  for mod in math_expr s_expressions zipper_examples; do
+    echo "=== Golden tests for: ${target} / ${mod}"
+
+    gleam run -m "$mod" "${args[@]}" >"test/golden/$mod.actual"
+    diff -u "test/golden/$mod.expected" "test/golden/$mod.actual" && echo "Pass"
+  done
+done

@@ -1,5 +1,6 @@
 *.beam
 *.ez
 /build
+/.config/styles/config/grammars
 erl_crash.dump
 test/golden/*.actual
